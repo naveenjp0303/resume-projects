@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Interactive smart irrigation and energy controller simulator with deterministic data and state transitions."><title>Smart Irrigation &amp; Energy | Project Demo</title><style>
+:root{color-scheme:light;--ink:#152d28;--muted:#4d6360;--paper:#eef5ef;--card:#fffdfa;--accent:#136d54;--line:#ccdcd0;--wash:#e2f0e2;--hero:#142f27}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,select,input{font:inherit}a{color:inherit}button,select{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;min-height:42px;padding:8px 12px}button{cursor:pointer;font-weight:650}button.primary{background:var(--accent);border-color:var(--accent);color:white}button:hover:not(:disabled){filter:brightness(.94)}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e69441;outline-offset:3px}main{max-width:1220px;margin:0 auto;padding:25px 24px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:13px;font-weight:750;padding:0 1px 15px}.top a{text-underline-offset:4px}.badge{font-size:11px;letter-spacing:.07em;text-transform:uppercase;border-radius:50px;background:var(--wash);padding:5px 11px;color:var(--ink);white-space:nowrap}.hero{padding:clamp(26px,6vw,60px);border-radius:20px;background:radial-gradient(ellipse farthest-corner at 96% 20%,var(--accent), transparent 63%),var(--hero);color:#fff9e9;border:1px solid #34554b}.eyebrow{font-size:12px;font-weight:760;letter-spacing:.17em;text-transform:uppercase}.hero p{max-width:66ch;margin:13px 0 0;color:#e5efe8}.hero h1{font:600 clamp(34px,7vw,75px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:8px 0 0}.panel,.metric{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.panel h2,.panel h3{margin:0 0 5px;line-height:1.18}.panel > p{margin:3px 0 12px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0}.toolbar label{display:grid;gap:2px;flex:1;min-width:125px}.toolbar label span{font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0}.metric{padding:15px 17px}.metric small{color:var(--muted);display:block}.metric strong{display:block;font-size:clamp(19px,3vw,30px);line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.two{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}.table-wrap{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted)}tbody tr:last-child td{border:none}.muted,.foot{color:var(--muted)}.foot{font-size:13px;margin:18px 0 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.status{min-height:1.5em;font-size:13px;color:var(--muted);margin:8px 0 0}.chart{width:100%;min-height:170px;max-height:360px;display:block}.chart text{fill:var(--muted);font:13px system-ui}.chart .series{stroke:var(--accent);stroke-width:3;fill:none}.chart .mark{fill:var(--accent)}.chart .gridline{stroke:var(--line);stroke-width:1}.chart .area{fill:var(--wash)}.notice{padding:10px 13px;border-left:3px solid var(--accent);background:var(--wash);border-radius:0 9px 9px 0;font-size:13px}.mono{font-variant-numeric:tabular-nums}.wide{grid-column:1/-1}.label{color:var(--muted);font:700 12px system-ui;letter-spacing:.04em;text-transform:uppercase}.pill{font-weight:700;border-radius:30px;padding:4px 11px;background:var(--wash);display:inline-block}.warning{color:#7a301a;background:#ffefd8}.stack{display:grid;gap:12px}.subrow{display:flex;justify-content:space-between;gap:10px;align-items:center}.bar{height:10px;background:var(--wash);border-radius:50px;overflow:hidden}.bar b{display:block;height:100%;background:var(--accent);transition:width .18s}@media(max-width:760px){.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:400px){main{padding:16px 12px 30px}.panel{padding:15px}.metric{padding:12px}.hero{border-radius:13px}.top{font-size:11px}.hero p{font-size:14px}}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:15px 0}.controls label{display:grid;gap:3px}.controls label span{font-weight:700;font-size:13px}.ctrl-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls h2{grid-column:1/-1}output{font-weight:750}.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}.legend b{display:inline-block;width:12px;height:3px;background:var(--accent);vertical-align:middle;margin-right:4px}.legend b.secondary{background:#3071bb}.legend b.threshold{background:#b35526}.meter-row{padding:12px 0}.meter-row + .meter-row{border-top:1px solid var(--line)}.meter-row .bar{margin-top:7px}.chart .tank{fill:none;stroke:#3071bb;stroke-width:2}.chart .gate{stroke:#b35526;stroke-width:1.5;stroke-dasharray:5 4}.chart .gate.stop{opacity:.6}.event-meta{white-space:nowrap}.toolbar button{flex:0 0 auto}@media(max-width:680px){.controls{grid-template-columns:1fr 1fr}.controls h2{grid-column:1/-1}}@media(max-width:420px){.controls{grid-template-columns:1fr}}
+</style></head><body><main>
+<nav class="top" aria-label="Portfolio"><a href="./">← Project index</a><span class="badge">Simulation only</span></nav>
+<header class="hero"><div class="eyebrow">IoT controls · virtual field lab</div><h1>Smart Irrigation &amp; Energy</h1><p>Run a simulated sensor-driven water controller. Watch how soil moisture, stored water, and pump energy change through a virtual day, then compare automatic and manual modes.</p></header>
+<section class="panel controls" aria-labelledby="setup">
+<h2 id="setup">Controller settings</h2>
+<label><span>Field scenario</span><select id="scenario"><option value="dry">Hot, dry field</option><option value="rain">Rain after midday</option><option value="low">Low tank supply</option></select></label>
+<label><span>Control mode</span><select id="mode"><option value="auto">Automatic</option><option value="manual-on">Manual request: on</option><option value="manual-off">Manual request: off</option></select></label>
+<label><span>Start below <output id="dryText">35%</output></span><input id="dry" type="range" min="22" max="56" value="35" aria-label="Start threshold, soil moisture percent"></label>
+<label><span>Stop at <output id="wetText">54%</output></span><input id="wet" type="range" min="36" max="74" value="54" aria-label="Stop threshold, soil moisture percent"></label>
+<div class="ctrl-buttons wide"><button type="button" id="tick" class="primary">Advance 30 min</button><button type="button" id="run">Play simulation</button><button type="button" id="recharge">Add 20 L to tank</button><button type="button" id="reset">Reset field</button></div>
+<div id="controllerStatus" class="notice wide" role="status" aria-live="polite"></div>
+</section>
+<section class="grid" aria-label="Current field readings">
+<article class="metric"><small>Simulated clock</small><strong id="clock">—</strong><small>30-minute model steps</small></article>
+<article class="metric"><small>Current pump demand</small><strong id="power">—</strong><small id="pumpLabel"></small></article>
+<article class="metric"><small>Water pumped</small><strong id="water">—</strong><small>cumulative, since reset</small></article>
+<article class="metric"><small>Electricity consumed</small><strong id="energy">—</strong><small>pump only, since reset</small></article>
+</section>
+<div class="two">
+<section class="panel"><div class="subrow"><h2 id="chartTitle">Field trend</h2><div id="pumpState" class="pill"></div></div><p class="muted">Most recent 32 samples · % soil moisture and tank fill</p><div class="legend" aria-hidden="true"><span><b></b>Soil</span><span><b class="secondary"></b>Tank</span><span><b class="threshold"></b>Start and stop thresholds</span></div><svg id="fieldChart" class="chart" viewBox="0 0 740 255" role="img" aria-labelledby="chartTitle chartDesc"><desc id="chartDesc"></desc></svg></section>
+<section class="panel"><h2>Virtual sensors</h2><div class="meter-row"><div class="subrow"><strong>Soil moisture</strong><span id="soilValue" class="mono"></span></div><div class="bar" aria-hidden="true"><b id="soilBar"></b></div></div><div class="meter-row"><div class="subrow"><strong>Tank level</strong><span id="tankValue" class="mono"></span></div><div class="bar" aria-hidden="true"><b id="tankBar"></b></div></div><div class="meter-row"><div class="subrow"><strong>Rain input</strong><span id="weather" class="mono"></span></div></div></section>
+<section class="panel wide"><h2>Recent controller events</h2><div class="table-wrap"><table><thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Reason or reading</th></tr></thead><tbody id="events"></tbody></table></div></section>
+</div>
+<p class="foot">This browser demo reconstructs the logic of the résumé’s Arduino/ESP32 concept; the original source was not recovered. It has no external connections or hardware control. The simulation assumes a 100 L tank, 12 L/h flow and 120 W pump. Moisture and rainfall are illustrative, not calibrated agricultural readings.</p>
+</main><script>
+'use strict';
+const $=s=>document.getElementById(s), lowLimit=10, restartLimit=16, tankCapacity=100, pumpFlow=12, pumpPower=120, interval=.5;
+const scenario={
+ dry:{tank:44,soil:30,dry:1.15,msg:'Dry scenario: moisture falls quickly between pump cycles.'},
+ rain:{tank:53,soil:40,dry:.7,msg:'Rain scenario: replenishment occurs during a short afternoon window.'},
+ low:{tank:12,soil:28,dry:.9,msg:'Low supply scenario: watch the tank lockout prevent pump operation.'}
+};
+let field, running=null;
+const mode=()=>$('mode').value;
+const clamp=(x,min=0,max=100)=>Math.max(min,Math.min(max,x));
+const n=(x,places=1)=>x.toFixed(places);
+const ts=t=>{const mins=t*30,h=(mins/60|0)%24;return 'D'+(1+Math.floor(mins/1440))+' '+String(h).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');};
+const log=(type,why)=>{field.log.unshift([ts(field.tick),type,why]);if(field.log.length>50)field.log.pop();};
+function configure(change){
+ let low=Number($('dry').value),high=Number($('wet').value);
+ if(high<low+5){if(change==='dry')high=low+5;else low=high-5;}
+ $('dry').value=low;$('wet').value=high;$('dryText').value=low+'%';$('wetText').value=high+'%';
+ return {low,high};
+}
+function rainAt(t){return field.kind==='rain'&&t%48>=25&&t%48<=32?2.4:0;}
+function evaluatePump(){
+ const before=field.pump;
+ const {low,high}=configure();
+ if(field.tank<=lowLimit&&!field.lockout){field.lockout=true;log('Tank lockout','At or below '+lowLimit+' L; pump request blocked.');}
+ if(field.tank>=restartLimit&&field.lockout){field.lockout=false;log('Lockout cleared','Tank is at least '+restartLimit+' L.');}
+ let reason=mode()==='manual-off'?'Operator requested off.':mode()==='manual-on'?'Operator requested on.':'Holding the current state inside the threshold band.';
+ if(field.lockout){field.pump=false;reason='Tank lockout takes priority over automatic and manual requests.';}
+ else if(mode()==='manual-off')field.pump=false;
+ else if(mode()==='manual-on')field.pump=true;
+ else if(field.soil<low){field.pump=true;reason='Soil moisture is below '+low+'%.';}
+ else if(field.soil>=high){field.pump=false;reason='Soil moisture reached '+high+'%.';}
+ if(before!==field.pump)log(field.pump?'Pump ON':'Pump OFF',reason);
+ field.reason=reason;
+}
+function chart(){
+ const s=$('fieldChart'),NS='http://www.w3.org/2000/svg';
+ const E=(t,a={})=>{const el=document.createElementNS(NS,t);for(const [k,v] of Object.entries(a))el.setAttribute(k,v);return el;};
+ const text=(x,y,t,anchor='start')=>{const q=E('text',{x,y,'text-anchor':anchor});q.textContent=t;return q;};
+ const desc=E('desc',{id:'chartDesc'});desc.textContent='Most recent readings. Current soil moisture '+n(field.soil)+' percent and tank level '+n(field.tank)+' percent.';s.replaceChildren(desc);
+ const Y=v=>216-1.85*v, X=i=>58+655*(i/(Math.max(2,field.trace.length)-1));
+ for(const val of [0,25,50,75,100])s.append(E('line',{class:'gridline',x1:58,x2:713,y1:Y(val),y2:Y(val)}),text(49,Y(val)+4,val+'%','end'));
+ const {low,high}=configure();
+ for(const [v,cl] of [[low,'gate'],[high,'gate stop']])s.append(E('line',{class:cl,x1:58,x2:713,y1:Y(v),y2:Y(v)}));
+ for(const [key,cl] of [['tank','tank'],['soil','series']]){
+   const p=field.trace.map((x,i)=>X(i)+','+Y(x[key])).join(' ');s.append(E('polyline',{class:cl,points:p}));
+   const last=field.trace.at(-1);s.append(E('circle',{cx:X(field.trace.length-1),cy:Y(last[key]),r:4,fill:key==='soil'?'#136d54':'#3071bb'}));
+ }
+ const a=field.trace[0],b=field.trace.at(-1);s.append(text(58,242,ts(a.tick)),text(713,242,ts(b.tick),'end'));
+}
+function paint(){
+ $('clock').textContent=ts(field.tick);
+ $('power').textContent=(field.pump?pumpPower:0)+' W';
+ $('water').textContent=n(field.water)+' L';$('energy').textContent=n(field.wh/1000,3)+' kWh';
+ $('pumpLabel').textContent=field.pump?'currently requested and running':'currently off';
+ $('pumpState').textContent=field.lockout?'Low tank lockout':field.pump?'Pump running':'Pump off';
+ $('pumpState').classList.toggle('warning',field.lockout);
+ $('soilValue').textContent=n(field.soil)+'%';$('soilBar').style.width=n(field.soil)+'%';
+ $('tankValue').textContent=n(field.tank)+' / '+tankCapacity+' L';$('tankBar').style.width=n(field.tank)+'%';
+ $('weather').textContent=rainAt(field.tick)>0?'Rain simulation active':'No rain in this step';
+ $('controllerStatus').textContent=field.reason+' '+scenario[field.kind].msg;
+ const body=$('events');body.replaceChildren();
+ for(const entry of field.log.slice(0,8)){
+   const tr=document.createElement('tr');for(let i=0;i<entry.length;i++){const td=document.createElement(i===0?'th':'td');if(i===0){td.scope='row';td.className='event-meta';}td.textContent=entry[i];tr.append(td);}body.append(tr);
+ }
+ chart();
+}
+function point(){
+ const v={tick:field.tick,soil:field.soil,tank:field.tank};
+ if(field.trace.at(-1)?.tick===v.tick)field.trace[field.trace.length-1]=v;else field.trace.push(v);
+ if(field.trace.length>32)field.trace.shift();
+}
+function advance(){
+ const prior=field.pump,potential=prior?pumpFlow*interval:0;
+ // A low tank cutoff is enforced even within a half-hour interval.
+ const waterUsed=Math.min(potential,Math.max(0,field.tank-lowLimit));
+ const activeHours=waterUsed/pumpFlow,rain=rainAt(field.tick+1),s=scenario[field.kind];
+ field.tick++;field.tank=clamp(field.tank-waterUsed+rain*1.1,0,tankCapacity);
+ field.soil=clamp(field.soil-s.dry+waterUsed*.59+rain*.77);
+ field.wh+=activeHours*pumpPower;field.water+=waterUsed;
+ if(prior&&waterUsed<potential&&!field.lockout){field.tank=Math.max(0,field.tank);field.lockout=true;log('Tank lockout','Cutoff reached during the pump interval.');}
+ if(rain>0&&rainAt(field.tick-1)===0)log('Rain began','Simulated rain adds moisture and stored water.');
+ if(rain===0&&rainAt(field.tick-1)>0)log('Rain ended','The field is drying again.');
+ evaluatePump();point();paint();
+}
+function pause(){
+ if(running!==null){clearInterval(running);running=null;}
+ $('run').textContent='Play simulation';$('run').setAttribute('aria-pressed','false');
+}
+function reset(){
+ pause();const kind=$('scenario').value,s=scenario[kind];
+ $('mode').value='auto';
+ field={kind,soil:s.soil,tank:s.tank,tick:0,wh:0,water:0,pump:false,lockout:false,reason:'',log:[],trace:[]};
+ log('Field initialized',n(s.soil,0)+'% soil moisture, '+n(s.tank,0)+' L in tank.');evaluatePump();point();paint();
+}
+$('tick').addEventListener('click',advance);
+$('run').addEventListener('click',()=>{if(running!==null){pause();return;}running=setInterval(advance,600);$('run').textContent='Pause simulation';$('run').setAttribute('aria-pressed','true');});
+$('reset').addEventListener('click',reset);$('scenario').addEventListener('change',reset);
+$('mode').addEventListener('change',()=>{log('Changed control mode',$('mode').selectedOptions[0].textContent);evaluatePump();paint();});
+for(const id of ['dry','wet'])$(id).addEventListener('input',()=>{configure(id);evaluatePump();paint();});
+$('recharge').addEventListener('click',()=>{const before=field.tank;field.tank=clamp(field.tank+20,0,tankCapacity);log('Tank refill',n(field.tank-before)+' L added in the simulation.');evaluatePump();point();paint();});
+reset();
+</script></body></html>

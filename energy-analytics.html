@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Interactive industrial energy analytics reconstruction with synthetic hourly meter data."><title>Industrial Energy Analytics | Project Demo</title><style>
+:root{color-scheme:light;--ink:#152d28;--muted:#4d6360;--paper:#eef5ef;--card:#fffdfa;--accent:#136d54;--line:#ccdcd0;--wash:#e2f0e2;--hero:#142f27}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,select,input{font:inherit}a{color:inherit}button,select{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;min-height:42px;padding:8px 12px}button{cursor:pointer;font-weight:650}button.primary{background:var(--accent);border-color:var(--accent);color:white}button:hover:not(:disabled){filter:brightness(.94)}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e69441;outline-offset:3px}main{max-width:1220px;margin:0 auto;padding:25px 24px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:13px;font-weight:750;padding:0 1px 15px}.top a{text-underline-offset:4px}.badge{font-size:11px;letter-spacing:.07em;text-transform:uppercase;border-radius:50px;background:var(--wash);padding:5px 11px;color:var(--ink);white-space:nowrap}.hero{padding:clamp(26px,6vw,60px);border-radius:20px;background:radial-gradient(ellipse farthest-corner at 96% 20%,var(--accent), transparent 63%),var(--hero);color:#fff9e9;border:1px solid #34554b}.eyebrow{font-size:12px;font-weight:760;letter-spacing:.17em;text-transform:uppercase}.hero p{max-width:66ch;margin:13px 0 0;color:#e5efe8}.hero h1{font:600 clamp(34px,7vw,75px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:8px 0 0}.panel,.metric{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.panel h2,.panel h3{margin:0 0 5px;line-height:1.18}.panel > p{margin:3px 0 12px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0}.toolbar label{display:grid;gap:2px;flex:1;min-width:125px}.toolbar label span{font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0}.metric{padding:15px 17px}.metric small{color:var(--muted);display:block}.metric strong{display:block;font-size:clamp(19px,3vw,30px);line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.two{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}.table-wrap{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted)}tbody tr:last-child td{border:none}.muted,.foot{color:var(--muted)}.foot{font-size:13px;margin:18px 0 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.status{min-height:1.5em;font-size:13px;color:var(--muted);margin:8px 0 0}.chart{width:100%;min-height:170px;max-height:360px;display:block}.chart text{fill:var(--muted);font:13px system-ui}.chart .series{stroke:var(--accent);stroke-width:3;fill:none}.chart .mark{fill:var(--accent)}.chart .gridline{stroke:var(--line);stroke-width:1}.chart .area{fill:var(--wash)}.notice{padding:10px 13px;border-left:3px solid var(--accent);background:var(--wash);border-radius:0 9px 9px 0;font-size:13px}.mono{font-variant-numeric:tabular-nums}.wide{grid-column:1/-1}.label{color:var(--muted);font:700 12px system-ui;letter-spacing:.04em;text-transform:uppercase}.pill{font-weight:700;border-radius:30px;padding:4px 11px;background:var(--wash);display:inline-block}.warning{color:#7a301a;background:#ffefd8}.stack{display:grid;gap:12px}.subrow{display:flex;justify-content:space-between;gap:10px;align-items:center}.bar{height:10px;background:var(--wash);border-radius:50px;overflow:hidden}.bar b{display:block;height:100%;background:var(--accent);transition:width .18s}@media(max-width:760px){.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:400px){main{padding:16px 12px 30px}.panel{padding:15px}.metric{padding:12px}.hero{border-radius:13px}.top{font-size:11px}.hero p{font-size:14px}}
+:root{--ink:#1d3042;--muted:#517080;--paper:#eef5f6;--card:#fbfdff;--accent:#156784;--line:#ccdee6;--wash:#e1f0f4;--hero:#102e40}.table-wrap .right{text-align:right}details{margin-top:15px}summary{cursor:pointer;font-weight:700}
+</style></head><body><main>
+<nav class="top" aria-label="Portfolio"><a href="./">← Project index</a><span class="badge">Portfolio reconstruction</span></nav>
+<header class="hero"><div class="eyebrow">Meter intelligence · plant operations</div><h1>Industrial Energy Analytics</h1><p>Explore how a simulated plant uses electricity across production lines, compressors and utilities. Filter real computations over a synthetic hourly meter dataset.</p></header>
+<form class="toolbar" aria-label="Dashboard filters" onsubmit="return false"><label><span>Date window</span><select id="window"><option value="30">All 30 days</option><option value="14">Last 14 days</option><option value="7">Last 7 days</option><option value="2">Last 48 hours</option></select></label><label><span>Equipment</span><select id="equipment"><option value="all">All equipment</option><option value="line-a">Production line A</option><option value="line-b">Production line B</option><option value="compressed-air">Compressed air</option><option value="utilities">Utilities</option></select></label><label><span>Shift</span><select id="shift"><option value="all">All shifts</option><option value="day">Day · 06–14</option><option value="swing">Swing · 14–22</option><option value="night">Night · 22–06</option></select></label><button type="button" id="export" class="primary">Download filtered CSV</button></form>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<section class="grid" aria-label="Energy metrics">
+<article class="metric"><small>Energy consumed</small><strong id="energy">—</strong><small>sum of interval energy</small></article>
+<article class="metric"><small>Peak aggregate demand</small><strong id="peak">—</strong><small>highest 1-hour average</small></article>
+<article class="metric"><small>Average aggregate demand</small><strong id="average">—</strong><small>per included hour</small></article>
+<article class="metric"><small>Estimated energy charge</small><strong id="cost">—</strong><small>assumed ₹8/kWh, excluding fees</small></article>
+</section>
+<div class="two">
+<section class="panel" aria-labelledby="trend"><h2 id="trend">Energy over time</h2><p id="resolution" class="muted"></p><svg class="chart" id="chart" viewBox="0 0 740 255" role="img" aria-labelledby="trend chartDesc"><desc id="chartDesc"></desc></svg></section>
+<section class="panel"><h2>Equipment breakdown</h2><p class="muted">Share of filtered energy consumption.</p><div id="breakdown" class="stack"></div></section>
+</div>
+<details class="panel"><summary>Data and methodology</summary><p>This is a browser reconstruction of the Power BI/Python project, not its original workbook. A repeating work-week, shift loads and a seeded pseudorandom variation generate the data. All dates represent plant local time (IST), and all charges are simulated.</p><p>Each equipment reading represents a one-hour average in kW. Interval energy is kW multiplied by one hour. For plant peak and average, matching equipment demand is first summed at each timestamp. The chart never interprets energy as a demand measurement.</p><p>Night shifts are assigned to the calendar day of the reading. The time filters display the fixed synthetic June 1–30, 2026 dataset, not the current month.</p></details>
+<p class="foot">Synthetic dataset · no account, live meters, original workbook, or external service required.</p>
+</main><script>
+'use strict';
+const $=s=>document.getElementById(s);
+const N=[
+ ['line-a','Production line A',27,[1,.83,.13]],
+ ['line-b','Production line B',20,[.96,1,.18]],
+ ['compressed-air','Compressed air',14,[.9,.92,.37]],
+ ['utilities','Utilities',8,[.79,.72,.56]]
+];
+const round=(x,n=1)=>Number(x.toFixed(n));
+const fmt=(x,n=1)=>new Intl.NumberFormat('en-IN',{minimumFractionDigits:n,maximumFractionDigits:n}).format(x);
+const shiftByHour=h=>h>=6&&h<14?'day':h>=14&&h<22?'swing':'night';
+const rnd=i=>{let n=Math.imul(i+1531,0x9e3779b1)>>>0;n^=n>>>16;n=Math.imul(n,0x45d9f3b)>>>0;n^=n>>>16;return (n>>>0)/4294967296;};
+const rows=Array.from({length:30*24},(_,i)=>{
+ const day=Math.floor(i/24)+1,hour=i%24,shift=shiftByHour(hour);
+ const di=shift==='day'?0:shift==='swing'?1:2;
+ const weekFactor=(day%7===6||day%7===0)?.57:1;
+ return N.map(([id,name,base,weights],k)=>{
+   const cycles=1+.16*Math.sin(2*Math.PI*((hour+k)/8));
+   const kw=round(base*weights[di]*(k===3?.86+weekFactor*.14:weekFactor)*cycles*(.9+.2*rnd(i*7+k))+base*.055,2);
+   return {day,hour,shift,id,name,kw,kwh:kw,stamp:'2026-06-'+String(day).padStart(2,'0')+' '+String(hour).padStart(2,'0')+':00'};
+ });
+}).flat();
+const el=(tag,attrs={})=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
+const label=(x,y,t,anchor='start')=>{let e=el('text',{x,y,'text-anchor':anchor});e.textContent=t;return e;};
+let current=[];
+function groups(data,key){
+ const map=new Map();for(const r of data){const k=key(r);map.set(k,(map.get(k)||0)+r.kwh);}return [...map.values()];
+}
+function svg(data,start,days){
+ const svg=$('chart'),desc=el('desc',{id:'chartDesc'});svg.replaceChildren(desc);
+ const byHour=days<=2;
+ const slots=days*(byHour?24:1), bins=new Array(slots).fill(0);
+ for(const r of data) bins[(r.day-start)*(byHour?24:1)+(byHour?r.hour:0)]+=r.kwh;
+ const maximum=Math.max(...bins,1);
+ const unit=10**Math.floor(Math.log10(maximum));
+ const ceiling=Math.ceil(maximum/unit)*unit;
+ const base=214, left=66, width=645;
+ const px=i=>left+(slots<=1?0:i*width/(slots-1));
+ const py=v=>base-181*v/ceiling;
+ desc.textContent='Energy series for the current filters. Peak interval: '+fmt(maximum)+' kilowatt-hours.';
+ for(let j=0;j<=4;j++){
+   const v=ceiling*j/4, y=py(v);
+   svg.append(el('line',{class:'gridline',x1:left,x2:left+width,y1:y,y2:y}),label(left-9,y+4,fmt(v,0),'end'));
+ }
+ svg.append(label(8,19,'kWh'));
+ const coords=bins.map((v,i)=>[px(i),py(v)]);
+ const pointString=coords.map(([x,y])=>x+','+y).join(' ');
+ svg.append(el('polygon',{class:'area',points:left+','+base+' '+pointString+' '+(left+width)+','+base}),el('polyline',{class:'series',points:pointString}));
+ for(let j=0;j<=4;j++){
+   const i=Math.round((slots-1)*j/4);
+   const str=byHour?String(start+Math.floor(i/24))+' Jun '+String(i%24).padStart(2,'0')+'h':String(start+i)+' Jun';
+   svg.append(label(px(i),242,str,j===0?'start':j===4?'end':'middle'));
+ }
+ $('resolution').textContent=(byHour?'Hourly':'Daily')+' energy consumption for the filters above.';
+}
+function view(){
+ const days=Number($('window').value), start=31-days, equip=$('equipment').value, shift=$('shift').value;
+ current=rows.filter(r=>r.day>=start&&(equip==='all'||equip===r.id)&&(shift==='all'||shift===r.shift));
+ const agg=groups(current,r=>r.stamp), energy=current.reduce((s,r)=>s+r.kwh,0);
+ $('energy').textContent=fmt(energy)+' kWh';
+ $('peak').textContent=fmt(Math.max(0,...agg))+' kW';
+ $('average').textContent=fmt(agg.length?energy/agg.length:0)+' kW';
+ $('cost').textContent='₹'+fmt(energy*8,0);
+ $('status').textContent=fmt(current.length,0)+' equipment readings across '+fmt(agg.length,0)+' hourly intervals · '+start+'–30 June 2026';
+ const breakdown=$('breakdown');breakdown.replaceChildren();
+ for(const [id,name] of N){
+   if(equip!=='all'&&id!==equip)continue;
+   const v=current.filter(r=>r.id===id).reduce((s,r)=>s+r.kwh,0), pct=energy?v*100/energy:0;
+   const item=document.createElement('div'), row=document.createElement('div'), nm=document.createElement('strong'), val=document.createElement('span'), bar=document.createElement('div'), fill=document.createElement('b');
+   row.className='subrow';bar.className='bar';nm.textContent=name;val.className='mono';val.textContent=fmt(v)+' kWh · '+fmt(pct,0)+'%';fill.style.width=pct+'%';bar.setAttribute('aria-hidden','true');row.append(nm,val);bar.append(fill);item.append(row,bar);breakdown.append(item);
+ }
+ svg(current,start,days);
+}
+for(const id of ['window','equipment','shift']) $(id).addEventListener('change',view);
+$('export').addEventListener('click',()=>{
+ const csv=['timestamp_ist,equipment,shift,mean_demand_kw,interval_energy_kwh',...current.map(r=>[r.stamp,r.name,r.shift,r.kw.toFixed(2),r.kwh.toFixed(2)].join(','))].join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='synthetic-industrial-energy.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+view();
+</script></body></html>

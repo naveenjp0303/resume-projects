@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Seismic Isolation Lab | Portfolio reconstruction</title>
+<style>
+:root{--bg:#0b141a;--panel:#13232b;--rule:#304853;--text:#e9f1ef;--muted:#a6bec5;--orange:#ffaf7a;--cyan:#83e3d6;--dim:#1d343d}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,sans-serif;color:var(--text)}a{color:var(--cyan)}button,select,input{font:inherit;accent-color:var(--cyan)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}button{cursor:pointer}select,button{border:1px solid #587783;color:var(--text);background:#203740;border-radius:6px;padding:8px 12px}.primary{border-color:var(--cyan);background:var(--cyan);color:#102722;font-weight:800}.ghost:hover{background:#2e4b54}.frame{max-width:1250px;padding:0 clamp(18px,5vw,66px);margin:auto}.mast{border-bottom:1px solid var(--rule);min-height:55px;display:flex;align-items:center}.mast .frame{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center}.kicker{color:#a6e4d9;letter-spacing:.13em;font-size:.71rem;font-weight:800;text-transform:uppercase}.mast strong{letter-spacing:.1em}.hero{padding:clamp(26px,5.3vw,68px) 0 19px}.hero h1{margin:6px 0 11px;font-size:clamp(2.2rem,6.2vw,5.2rem);line-height:.97;letter-spacing:-.058em}.hero p{margin:0;max-width:690px;color:var(--muted)}.safety{border-left:3px solid var(--orange);background:#2e2728;color:#f8dfce;padding:10px 13px;margin-bottom:19px;font-size:.88rem}.cols{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2.65fr);gap:15px}.box{border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:clamp(12px,2vw,21px);min-width:0}.box h2{font-size:1.13rem;margin:0 0 10px}.controls{display:grid;gap:13px;align-content:start}.control{display:grid;gap:6px}.control label{font-size:.87rem;color:var(--muted)}.control output{float:right;color:var(--text);font-family:ui-monospace,monospace}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}.diagram{margin-top:14px;background:#0f1b22;border:1px solid var(--rule);border-radius:7px;text-align:center;padding:7px 3px}.diagram svg{display:block;width:100%;height:auto}.diagram small{color:var(--muted)}.instrument header{display:flex;justify-content:space-between;gap:10px;align-items:center}.mono{font-family:ui-monospace,monospace}.live{color:var(--cyan);font-weight:700}.chartholder{background:#0f1b22;border:1px solid var(--rule);border-radius:7px;overflow:hidden}.chart{display:block;width:100%;height:auto}.chart text{fill:#a6bec5;font:15px system-ui,sans-serif}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--muted);padding:7px 9px}.key::before{content:'';display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 7px 2px 0;background:var(--orange)}.key.iso::before{background:var(--cyan)}.timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:13px;font-size:.81rem;color:var(--muted)}.timeline input{width:100%}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}.metric{background:#18303a;padding:8px 10px;border-radius:6px;border:1px solid var(--rule);min-width:0}.metric small{display:block;color:var(--muted);font-size:.72rem}.metric strong{display:block;overflow-wrap:anywhere;font:700 clamp(.95rem,2vw,1.5rem)/1.24 ui-monospace,monospace}.notes{margin-top:16px;color:var(--muted);font-size:.87rem}.notes summary{color:var(--text);width:fit-content;cursor:pointer;font-weight:700}footer{padding:24px 0;color:var(--muted);font-size:.82rem}@media(max-width:790px){.cols{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr;gap:12px}.controls h2,.actions{grid-column:1/-1}.diagram{margin:0;grid-column:1/-1;max-width:370px;width:100%;justify-self:center}}@media(max-width:430px){.control select{max-width:100%;font-size:.85rem}.metrics{gap:4px}.metric{padding:6px}.metric small{font-size:.67rem}.legend{gap:7px}}
+</style></head>
+<body><header class="mast"><div class="frame"><strong>SEISMIC LAB</strong><span class="kicker">Portfolio reconstruction</span></div></header>
+<main class="frame">
+<section class="hero"><span class="kicker">Motion isolation / browser model</span><h1>Keep the load steady.</h1><p>Explore how a rigid mount and a simple isolation model respond to the same synthetic shaking. This is a simulation inspired by the “Earthquake Stabilized Dialysis System” college project description, not a recreation of its controls or original code.</p></section>
+<div class="safety"><strong>Educational simulation only.</strong> The payload is an inert block. This is not a medical device design, equipment controller, seismic qualification or evidence of safety.</div>
+<div class="cols">
+<section class="box controls" aria-label="Experiment controls"><h2>Experiment controls</h2>
+<div class="control"><label for="scenario">Synthetic disturbance</label><select id="scenario"><option value="pulse">Pulse train</option><option value="sweep">Frequency sweep</option><option value="ring">Shaking with aftershock</option></select></div>
+<div class="control"><label for="strength">Shaking level <output for="strength" id="strengthRead"></output></label><input type="range" id="strength" min="20" max="120" step="5" value="75"></div>
+<div class="control"><label for="damping">Damping index <output for="damping" id="dampingRead"></output></label><input type="range" id="damping" min="5" max="90" step="5" value="30"></div>
+<div class="actions"><button id="start" class="primary" type="button">Play trace</button><button id="reset" class="ghost" type="button">Reset</button><button id="export" class="ghost" type="button">Export CSV</button></div>
+<div class="diagram"><svg viewBox="0 0 260 94" role="img" aria-label="Simulated positions of rigid and isolated inert blocks"><line x1="9" x2="253" y1="72" y2="72" stroke="#304853"/><text x="63" y="18" text-anchor="middle" fill="#a6bec5" font-size="11">RIGID</text><text x="195" y="18" text-anchor="middle" fill="#a6bec5" font-size="11">ISOLATED</text><rect id="rigidBlock" x="43" y="38" width="40" height="31" rx="4" fill="#ffaf7a"/><rect id="loadBlock" x="175" y="38" width="40" height="31" rx="4" fill="#83e3d6"/></svg><small>Inert blocks · illustration not to scale</small></div></section>
+<section class="box instrument" aria-label="Model output"><header><h2>Payload motion</h2><span id="status" class="mono live" aria-live="polite">READY</span></header>
+<div class="chartholder"><svg id="chart" class="chart" viewBox="0 0 760 300" role="img" aria-labelledby="chartTitle chartDesc"><title id="chartTitle">Comparison of rigid and isolated motion traces</title><desc id="chartDesc">Synthetic rigid and isolated payload positions over twelve model seconds. The metrics give numeric peaks and a comparison.</desc><g id="grid"></g><path id="basePath" fill="none" stroke="#ffaf7a" stroke-width="2.3" stroke-linejoin="round"/><path id="modelPath" fill="none" stroke="#83e3d6" stroke-width="2.3" stroke-linejoin="round"/><line id="cursor" y1="22" y2="249" stroke="#e9f1ef" stroke-dasharray="4 5" opacity=".72"/></svg>
+<div class="legend"><span class="key">Rigid (follows base)</span><span class="key iso">Isolated model</span><span>Displacement in normalized units</span></div></div>
+<div class="timeline"><label for="time">Playback position</label><input id="time" type="range" min="0" max="600" value="0" step="1"><output for="time" id="timeRead" class="mono">0.00 s</output></div>
+<div class="metrics"><div class="metric"><small>Peak rigid</small><strong id="metricBase">—</strong></div><div class="metric"><small>Peak isolated</small><strong id="metricIsolated">—</strong></div><div class="metric"><small>Isolated peak vs. rigid</small><strong id="metricDiff">—</strong></div></div>
+<details class="notes"><summary>What this model assumes</summary><p>An inert one-axis mass coupled to the moving base with an idealized linear spring and damper. The rigid comparison follows the same input displacement. Samples are synthetic, positions are normalized, and damping is a model parameter, not guidance for real hardware. A tuned model can still amplify motion for some inputs. No sensors, devices, clinical data or operational equipment are connected.</p></details>
+</section></div><footer>Educational reconstruction · Synthetic disturbances · No original code recovered</footer></main>
+<script>
+'use strict';
+const n=600,dt=.02,w=760,h=300,margin=61,top=22,bot=249;
+let rows=[],idx=0,raf=0,running=false,last=0,carry=0;
+const byId=s=>document.getElementById(s);
+const $={scenario:byId('scenario'),strength:byId('strength'),damping:byId('damping'),time:byId('time'),start:byId('start')};
+const xAt=i=>margin+i/n*(w-margin-20);
+const sind=(t,c,f,k)=>Math.sin(t*f*Math.PI*2)*Math.exp(-k*(t-c)**2);
+function disturbance(t,pattern){
+ switch(pattern){
+  case 'sweep':return Math.sin(Math.PI*2*(.35*t+.12*t*t))*Math.sin(Math.PI*t/12)**2;
+  case 'ring':return (sind(t,3.2,1.7,.65)+.55*sind(t,8,2.6,1.3))*.92;
+  default:return .93*sind(t,4,2.2,.66)+.24*sind(t,5.6,3.25,1.1);
+ }
+}
+// Illustrative normalized mass-spring-damper integration, never for device control.
+function simulate(pattern,amp,zeta){
+ let payload=0,velocity=0,prior=0;const points=[];
+ const naturalFrequency=2*Math.PI*.9;
+ for(let i=0;i<=n;i++){
+  const t=i*dt,base=amp*disturbance(t,pattern),baseSpeed=i?(base-prior)/dt:0;
+  if(i){const a=naturalFrequency**2*(base-payload)+2*zeta*naturalFrequency*(baseSpeed-velocity);velocity+=a*dt;payload+=velocity*dt}
+  points.push({t,base,isolated:payload});prior=base;
+ }
+ return points;
+}
+function svg(tag,attrs,text){const o=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))o.setAttribute(k,String(v));if(text!==undefined)o.textContent=text;return o}
+function draw(){
+ const basePeak=Math.max(...rows.map(p=>Math.abs(p.base)));
+ const isoPeak=Math.max(...rows.map(p=>Math.abs(p.isolated)));
+ const scale=Math.max(.2,Math.ceil(Math.max(basePeak,isoPeak)*5)/5);
+ const y=v=>(bot+top)/2-(bot-top)/2*(v/scale);
+ const grid=byId('grid');grid.replaceChildren();
+ for(let j=0;j<5;j++){
+  const v=scale-j*scale/2;
+  grid.append(svg('line',{x1:margin,x2:w-20,y1:y(v),y2:y(v),stroke:'#304853'}),svg('text',{x:margin-8,y:y(v)+5,'text-anchor':'end'},v.toFixed(1)));
+ }
+ for(let j=0;j<=6;j++){
+  const x=xAt(j*n/6);grid.append(svg('line',{x1:x,x2:x,y1:top,y2:bot,stroke:'#304853',opacity:'.58'}),svg('text',{x,y:274,'text-anchor':'middle'},j*2+'s'));
+ }
+ for(const [point,el] of [['base','basePath'],['isolated','modelPath']])byId(el).setAttribute('d',rows.map((r,i)=>(i?'L':'M')+xAt(i).toFixed(2)+','+y(r[point]).toFixed(2)).join(' '));
+ byId('metricBase').textContent=basePeak.toFixed(2);
+ byId('metricIsolated').textContent=isoPeak.toFixed(2);
+ const delta=(isoPeak/basePeak-1)*100;
+ byId('metricDiff').textContent=(delta>0?'+':'')+delta.toFixed(0)+'%';
+}
+function setFrame(index){
+ idx=Math.max(0,Math.min(n,Math.round(index)));$.time.value=idx;
+ const p=rows[idx],shift=v=>Math.max(-25,Math.min(25,v*18));
+ byId('timeRead').textContent=p.t.toFixed(2)+' s';
+ byId('cursor').setAttribute('x1',xAt(idx));byId('cursor').setAttribute('x2',xAt(idx));
+ byId('rigidBlock').setAttribute('transform','translate('+shift(p.base)+', 0)');
+ byId('loadBlock').setAttribute('transform','translate('+shift(p.isolated)+', 0)');
+}
+function refresh(){byId('strengthRead').textContent=$.strength.value+'%';byId('dampingRead').textContent=$.damping.value+'%';rows=simulate($.scenario.value,+$.strength.value/100,+$.damping.value/100);draw();setFrame(idx)}
+function playState(s){byId('status').textContent=s;$.start.textContent=running?'Pause trace':'Play trace'}
+function stop(s){running=false;cancelAnimationFrame(raf);playState(s)}
+function tick(now){if(!running)return;if(last){carry+=Math.min(100,now-last)/(dt*1000);const step=Math.floor(carry);carry-=step;if(step)setFrame(idx+step)}last=now;if(idx>=n)stop('COMPLETE');else raf=requestAnimationFrame(tick)}
+for(const el of [$.scenario,$.strength,$.damping])el.addEventListener(el===$.scenario?'change':'input',refresh);
+$.time.addEventListener('input',()=>{stop('SCRUB');setFrame(+$.time.value)});
+$.start.addEventListener('click',()=>{if(running){stop('PAUSED');return}if(idx>=n)setFrame(0);running=true;last=0;carry=0;playState('PLAYING');raf=requestAnimationFrame(tick)});
+byId('reset').addEventListener('click',()=>{stop('READY');setFrame(0)});
+byId('export').addEventListener('click',()=>{
+ const header='model_seconds,rigid_normalized,isolated_normalized';
+ const csv=header+'\n'+rows.map(r=>[r.t.toFixed(2),r.base.toFixed(6),r.isolated.toFixed(6)].join(',')).join('\n')+'\n';
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.href=url;a.download='seismic-synthetic-'+$.scenario.value+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+refresh();
+</script></body></html>

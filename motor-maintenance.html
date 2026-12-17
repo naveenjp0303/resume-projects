@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An interactive pipeline for flagging simulated induction-motor faults."><title>Induction Motor Watch | Portfolio Reconstruction</title><style>:root{--accent:#4338a6;--soft:#e8e6ff;--dark:#20204a}
+:root{color-scheme:light;--ink:#17202a;--muted:#50606b;--background:#f4f6f7;--border:#dce3e5;--white:#fff;font:16px/1.5 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--ink)}a{color:var(--accent);font-weight:700}button,select{font:inherit}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #1478ba;outline-offset:3px}.shell{max-width:1160px;margin:auto;padding:22px clamp(15px,4vw,48px) 46px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}.nav,.eyebrow{font-size:.73rem;letter-spacing:.13em;font-weight:800}.nav{color:var(--dark)}.eyebrow{display:block;color:var(--accent);margin:0 0 7px}.hero{background:var(--dark);color:white;border-radius:19px;padding:clamp(20px,5vw,42px);display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap;border:1px solid var(--dark)}.hero .eyebrow{color:var(--soft)}.hero p{margin:8px 0 0;color:#f2f5f5;max-width:54ch}.hero h1{font-size:clamp(1.8rem,5vw,3.45rem);line-height:1.08;letter-spacing:-.034em;margin:0}.badge{display:inline-block;font-size:.76rem;border-radius:999px;font-weight:800;letter-spacing:.045em;background:var(--soft);color:var(--dark);padding:7px 11px;white-space:nowrap}.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:16px 0}.controls label,.channel label{display:grid;gap:4px;font-size:.82rem;font-weight:750}.controls select,.channel select,button{min-height:43px;border:1px solid #aab9bd;border-radius:8px;background:white;color:var(--ink);padding:8px 12px}.controls select{min-width:175px}.primary{background:var(--accent);color:white;border-color:var(--accent)}button{cursor:pointer;font-weight:700}button:hover{filter:brightness(.94)}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:14px}.panel{border:1px solid var(--border);border-radius:14px;background:white;padding:clamp(13px,2.5vw,22px)}h2{font-size:1.15rem;margin:0 0 9px;line-height:1.22}h3{font-size:1rem;margin:0 0 6px}.panel-head{display:flex;align-items:start;justify-content:space-between;gap:10px;flex-wrap:wrap}.muted{color:var(--muted);margin:0;font-size:.89rem}.channel{margin:12px 0}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.metric{border:1px solid var(--border);border-radius:9px;padding:10px;background:#fbfcfc;min-width:0}.metric p{margin:0;font-size:.76rem;color:var(--muted);font-weight:650}.metric strong{font-size:1.18rem;display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.chart{width:100%;height:auto;display:block;margin-top:6px;color:var(--accent);touch-action:pan-y}.chart text{font-family:system-ui;fill:#53646d;font-size:12px}.score{font-size:3rem;line-height:1.1;letter-spacing:-.05em;font-weight:800;font-variant-numeric:tabular-nums;margin:.25em 0 .14em}.meter{height:9px;border-radius:999px;background:#e7edef;overflow:hidden;margin:13px 0}.meter span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .18s ease}.state{font-weight:800}.state[data-high=true]{color:#9e3021}.footgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.log{margin:0;padding:0;list-style:none}.log li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.84rem}.log li:last-child{border:0}.log time{font-variant-numeric:tabular-nums;font-weight:800;margin-right:7px}.modelrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.method{margin-top:14px}.method p{font-size:.88rem;color:var(--muted);margin:.45rem 0}.capsule{color:var(--accent);border-radius:8px;background:var(--soft);padding:9px 12px;font-size:.83rem;font-weight:700;margin-top:12px}footer{color:var(--muted);font-size:.8rem;margin-top:18px}.mono{font-variant-numeric:tabular-nums}.skip{position:absolute;left:-200vw}.skip:focus{left:12px;top:12px;padding:8px;background:white;z-index:1}@media(max-width:780px){.grid,.footgrid{grid-template-columns:1fr}.hero{align-items:start}.score{font-size:2.7rem}}@media(max-width:380px){.controls label,.controls select{width:100%}.controls button{flex:auto}.panel{padding:11px}.metric{padding:7px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to dashboard</a>
+<div class="shell">
+  <div class="top"><a href="./index.html">← All projects</a><span class="nav">INDUCTION MOTOR / 02</span></div>
+  <main id="main">
+    <header class="hero"><div><span class="eyebrow">PREDICTIVE MAINTENANCE</span><h1>Induction Motor Watch</h1><p>An interactive pipeline for flagging simulated induction-motor faults.</p></div><span class="badge">RECONSTRUCTION · SIMULATED DATA</span></header>
+    <div class="controls" aria-label="Simulation controls">
+      <label for="scenario">Operating scenario<select id="scenario"></select></label>
+      <button class="primary" id="play" type="button">Play live simulation</button>
+      <button id="step" type="button">Advance 1 sample</button>
+      <button id="export" type="button">Export CSV</button>
+    </div>
+    <div class="grid">
+      <section class="panel" aria-labelledby="tl"><div class="panel-head"><div><span class="eyebrow">01 / TELEMETRY</span><h2 id="tl">Sensor history</h2></div><span id="sampleN" class="badge">0 samples</span></div>
+        <div id="metrics" class="metrics"></div>
+        <div class="channel"><label for="view">Chart sensor<select id="view"></select></label></div>
+        <svg class="chart" id="chart" viewBox="0 0 600 200" role="img" aria-label="Sensor telemetry history"></svg>
+        <p class="muted">The plot shows the latest 36 synthetic readings; the model uses the latest 12.</p>
+      </section>
+      <section class="panel" aria-labelledby="fl"><span class="eyebrow">02 / MODEL OUTPUT</span><h2 id="fl">Fault score</h2>
+        <p class="score" id="score">—</p><div class="meter" aria-hidden="true"><span id="meter"></span></div>
+        <p class="state" id="state" role="status">Loading simulation</p>
+        <p class="muted">Training and test windows are synthetic. A score of 75% or higher is flagged in this demo.</p>
+        <div class="capsule">Not for operational or safety decisions.</div>
+      </section>
+    </div>
+    <div class="footgrid">
+      <section class="panel"><span class="eyebrow">03 / EVENTS</span><h2>Event log</h2><p class="muted" id="logHint">Alerts appear after three consecutive flagged readings.</p><ol class="log" id="events" aria-labelledby="logHint"></ol></section>
+      <section class="panel"><span class="eyebrow">04 / EVALUATION</span><h2>Synthetic holdout</h2>
+        <p class="muted">Evaluated on 180 separately generated windows with a 50% cutoff.</p><div class="modelrow" id="eval"></div><p class="muted" id="matrix"></p>
+      </section>
+    </div>
+    <section class="panel method"><span class="eyebrow">ABOUT THE RECONSTRUCTION</span><h2>Method and limitations</h2>
+      <p>A rolling classifier scores a simulated motor using vibration, temperature, current and speed. Change the operating scenario, inspect the resulting telemetry and export the raw samples.</p><p>The browser extracts RMS vibration, mean housing temperature, temperature trend per sample, RMS current and speed shortfall from 1,460 RPM. It standardizes these features and trains a logistic regression on 420 synthetic windows, then tests it on 180 windows generated with a separate seed.</p><p>The résumé describes a Python feature-engineering and machine-learning pipeline. This reconstruction implements that workflow in JavaScript so the complete data-to-prediction path runs locally in a browser. It does not recover the original Python project, dataset or estimated maintenance savings.</p>
+      <p>A separate <a href="motor-maintenance-pipeline.py" download>Python CLI implementation</a> can train, evaluate and score the exported demo CSV. It uses its own seeded generator, so its holdout metrics differ from the browser figures.</p><p>The model sees only generated patterns, not field measurements. The demo uses compressed fictional time, and its holdout metrics are not evidence of performance on real equipment.</p>
+    </section>
+  </main>
+  <footer>Portfolio reconstruction · Runs locally in your browser · No device, backend or external data required</footer>
+</div>
+
+<script>
+"use strict";
+const C={"key": "motor", "nav": "INDUCTION MOTOR / 02", "label": "PREDICTIVE MAINTENANCE", "title": "Induction Motor Watch", "sub": "An interactive pipeline for flagging simulated induction-motor faults.", "accent": "#4338a6", "soft": "#e8e6ff", "dark": "#20204a", "scenarios": [["healthy", "Balanced operation"], ["vibration", "Bearing wear"], ["heat", "Cooling loss"], ["supply", "Overload"]], "channels": [["Vibration velocity", "mm/s", 1.9, 0.18, 0, 10], ["Housing temperature", "°C", 49, 1.3, 30, 125], ["Current", "A", 8, 0.45, 0, 22], ["Rotor speed", "RPM", 1460, 9, 950, 1550]], "summary": "A rolling classifier scores a simulated motor using vibration, temperature, current and speed. Change the operating scenario, inspect the resulting telemetry and export the raw samples.", "pipeline": "The browser extracts RMS vibration, mean housing temperature, temperature trend per sample, RMS current and speed shortfall from 1,460 RPM. It standardizes these features and trains a logistic regression on 420 synthetic windows, then tests it on 180 windows generated with a separate seed.", "original": "The résumé describes a Python feature-engineering and machine-learning pipeline. This reconstruction implements that workflow in JavaScript so the complete data-to-prediction path runs locally in a browser. It does not recover the original Python project, dataset or estimated maintenance savings.", "columns": ["timestamp_iso", "vibration_mm_s", "temperature_c", "current_a", "speed_rpm"]};
+const W=12;
+const clip=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const rms=a=>Math.sqrt(avg(a.map(x=>x*x)));
+const sigmoid=x=>1/(1+Math.exp(-clip(x,-35,35)));
+// Separate PRNG seeds keep test examples disjoint from training and make retraining reproducible.
+function rng(seed){let k=seed>>>0;return()=>{k^=k<<13;k^=k>>>17;k^=k<<5;return (k>>>0)/4294967296}}
+function noise(r){return (r()+r()+r()-1.5)*1.7}
+function sample(kind,t,r,amplitude=1){
+  const a=C.channels.map(([, ,base,sigma])=>base+sigma*noise(r)+sigma*.55*Math.sin(t*.41));
+  const v=amplitude;
+  if(C.key==='transformer'){
+    if(kind==='heat'){a[0]+=(17+t*.32)*v;a[3]+=34*v}
+    if(kind==='oil'){a[1]-=(16+t*.29)*v;a[0]+=5*v}
+    if(kind==='supply'){a[2]-=(1+t*.02)*v;a[3]+=46*v}
+    if(kind==='vibration'){a[4]+=(2.2+t*.037)*v;a[3]+=12*v}
+  }else{
+    if(kind==='heat'){a[1]+=(14+t*.72)*v}
+    if(kind==='supply'){a[2]+=(4+t*.045)*v;a[3]-=(108+t*.52)*v;a[1]+=6*v}
+    if(kind==='vibration'){a[0]+=(2.7+t*.032)*v}
+  }
+  return a.map((v,i)=>+clip(v,C.channels[i][4],C.channels[i][5]).toFixed(C.channels[i][1]==='RPM'?0:2))
+}
+function features(window){
+  const col=i=>window.map(x=>x[i]);
+  if(C.key==='transformer')return [avg(col(0)),avg(col(1)),avg(col(2).map(x=>Math.abs(x-11))),avg(col(3)),rms(col(4))];
+  const temp=col(1);
+  return [rms(col(0)),avg(temp),(avg(temp.slice(8))-avg(temp.slice(0,4)))/8,rms(col(2)),avg(col(3).map(x=>Math.max(0,1460-x)))];
+}
+function dataset(n,seed){
+  const r=rng(seed);
+  const out=[];
+  for(let i=0;i<n;i++){
+    const y=i%2, kind=y?C.scenarios[1+Math.floor(r()*(C.scenarios.length-1))][0]:'healthy';
+    const a=.32+r()*.98,start=Math.floor(r()*16),bias=C.channels.map(c=>c[3]*noise(r)*1.9);
+    const row=Array.from({length:W},(_,t)=>sample(kind,t+start,r,a).map((v,j)=>v+bias[j]));
+    out.push([features(row),y])
+  }
+  return out;
+}
+function train(rows){
+  const mu=rows[0][0].map((_,i)=>avg(rows.map(row=>row[0][i])));
+  const sd=mu.map((m,i)=>Math.sqrt(avg(rows.map(([x])=>(x[i]-m)**2)))||1);
+  const norm=x=>x.map((v,i)=>(v-mu[i])/sd[i]);
+  const X=rows.map(([x,y])=>[norm(x),y]);
+  let b=0,w=mu.map(()=>0);
+  for(let e=0;e<520;e++){
+    let g0=0,g=w.map(()=>0);
+    for(const [x,y] of X){
+      const err=sigmoid(b+w.reduce((s,a,i)=>s+a*x[i],0))-y;
+      g0+=err;w.forEach((_,i)=>{g[i]+=err*x[i]})
+    }
+    b-=.16*g0/X.length;
+    w=w.map((a,i)=>a-.16*(g[i]/X.length+.007*a))
+  }
+  return x=>{const z=norm(x);return sigmoid(b+w.reduce((s,a,i)=>s+a*z[i],0))}
+}
+const predict=train(dataset(420,0x28142F));
+function evaluate(fn,rows){
+ const m={tp:0,tn:0,fp:0,fn:0};
+ for(const [x,y] of rows){const a=fn(x)>=.5;m[y?(a?'tp':'fn'):(a?'fp':'tn')]++}
+ return m;
+}
+const M=evaluate(predict,dataset(180,0xD103AD));
+const ratio=(a,b)=>b?a/b:0,pct=x=>Math.round(x*100)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const scenario=$('scenario'),view=$('view'),metrics=$('metrics');
+scenario.innerHTML=C.scenarios.map(([k,s])=>'<option value="'+k+'">'+esc(s)+'</option>').join('');
+view.innerHTML=C.channels.map(([label,unit],i)=>'<option value="'+i+'">'+esc(label+' ('+unit+')')+'</option>').join('');
+const card=(label,value)=>'<div class="metric"><p>'+esc(label)+'</p><strong>'+esc(value)+'</strong></div>';
+$('eval').innerHTML=[['Accuracy',ratio(M.tp+M.tn,180)],['Precision',ratio(M.tp,M.tp+M.fp)],['Recall',ratio(M.tp,M.tp+M.fn)]].map(([s,v])=>card(s,pct(v))).join('');
+$('matrix').textContent='Confusion matrix: '+M.tp+' true positives · '+M.tn+' true negatives · '+M.fp+' false positives · '+M.fn+' false negatives.';
+let random,raw,events,mode,timer,t,streak,alarm;
+const base=Date.UTC(2026,0,1,9,0);
+const timestamp=i=>new Date(base+i*5000).toISOString();
+function event(text){
+  events.unshift({t:t-1,text});
+  events=events.slice(0,7);
+}
+function renderPlot(){
+  const c=Number(view.value||0), [name,unit]=C.channels[c], vals=raw.slice(-36).map(r=>r.values[c]);
+  const low=Math.min(...vals),high=Math.max(...vals),pad=Math.max((high-low)*.17,(high+low)*.006,.05);
+  const lo=low-pad, hi=high+pad;
+  const x=i=>65+i*510/Math.max(1,vals.length-1), y=v=>158-(v-lo)*134/(hi-lo);
+  const pts=vals.map((v,i)=>[x(i),y(v)]);
+  const line=pts.map(p=>p.join(',')).join(' ');
+  const last=pts.at(-1);
+  const labels=Array.from({length:5},(_,i)=>{const p=hi-i*(hi-lo)/4;return '<line x1="62" x2="575" y1="'+y(p)+'" y2="'+y(p)+'" stroke="#dce3e5"/><text x="51" y="'+(y(p)+4)+'" text-anchor="end">'+p.toFixed(unit==='RPM'?0:1)+'</text>'}).join('');
+  $('chart').innerHTML='<title>'+esc(name)+' last '+vals.length+' samples</title>'+labels+'<polygon points="'+x(0)+',158 '+line+' '+last[0]+',158" fill="currentColor" opacity=".12"/><polyline points="'+line+'" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="4" fill="currentColor"/><text x="65" y="184">Earlier</text><text x="575" y="184" text-anchor="end">Latest · '+esc(unit)+'</text>';
+  $('chart').setAttribute('aria-label',name+' chart; latest '+vals.at(-1)+' '+unit+'; range '+low+' to '+high);
+}
+function render(){
+  const last=raw.at(-1).values;
+  metrics.innerHTML=C.channels.map(([name,unit],i)=>card(name,last[i].toFixed(unit==='RPM'?0:1)+' '+unit)).join('');
+  $('sampleN').textContent=t+' sample'+(t===1?'':'s');
+  const p=predict(features(raw.slice(-W).map(r=>r.values)));
+  $('score').textContent=pct(p);$('meter').style.width=pct(p);
+  const status=alarm?'Alert · sustained abnormal pattern':p>=.75?'Watching · elevated score':'Within simulated baseline';
+  if($('state').textContent!==status)$('state').textContent=status;
+  $('state').dataset.high=String(p>=.75);
+  $('events').innerHTML=events.map(e=>'<li><time datetime="'+timestamp(e.t)+'">'+timestamp(e.t).slice(11,19)+'</time>'+esc(e.text)+'</li>').join('');
+  renderPlot();
+  return p;
+}
+function advance(){
+  raw.push({t,values:sample(mode,Math.min(t,55),random)});
+  if(raw.length>1000)raw.shift();
+  t++;
+  const p=predict(features(raw.slice(-W).map(r=>r.values)));
+  streak=p>=.75?streak+1:0;
+  if(streak>=3&&!alarm){alarm=true;event('Sustained abnormal pattern · '+pct(p)+' model score')}
+  if(streak===0&&alarm){alarm=false;event('Back below the alert threshold')}
+  return render();
+}
+function reset(newMode){
+  mode=C.scenarios.some(([k])=>k===newMode)?newMode:'healthy';
+  random=rng(0xD37B12);raw=[];events=[];t=0;streak=0;alarm=false;
+  // A fresh scenario begins with a known healthy rolling context and transitions when advanced.
+  for(let i=0;i<24;i++)raw.push({t:t++,values:sample('healthy',i,random)});
+  event('Scenario selected · '+C.scenarios.find(([k])=>k===mode)[1]);
+  render();
+}
+function setPlaying(on){
+  if(timer)clearInterval(timer);
+  timer=on?setInterval(advance,900):null;
+  $('play').textContent=on?'Pause live simulation':'Play live simulation';
+  $('play').setAttribute('aria-pressed',String(on));
+}
+function csv(){return [C.columns.join(','),...raw.map(row=>[timestamp(row.t),...row.values].join(','))].join('\n')+'\n';}
+$('export').addEventListener('click',()=>{
+ const u=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');
+ a.href=u;a.download=C.key+'-synthetic-telemetry.csv';a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),700)
+});
+$('play').addEventListener('click',()=>setPlaying(!timer));
+$('step').addEventListener('click',advance);
+scenario.addEventListener('change',()=>reset(scenario.value));
+view.addEventListener('change',renderPlot);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)setPlaying(false)});
+reset('healthy');
+window.demoTestHooks={sample,features,train,dataset,evaluate,predict,reset,advance,csv,C,M};
+</script>
+</body></html>

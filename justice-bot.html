@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Justice Bot | India public resources</title>
+<style>
+:root{--ink:#1c2824;--muted:#51635a;--line:#d0dcd1;--leaf:#174e3d;--sun:#e7ecda;--paper:#f7f8f0;--white:#fff;--pale:#e9f0e7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:var(--leaf);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4a7860;outline-offset:3px}
+.band{border-bottom:1px solid var(--line);background:#eff2e6}.frame{max-width:1170px;padding:0 clamp(18px,5vw,65px);margin:auto}.band .frame{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}.mark{font-weight:850;letter-spacing:.035em;display:flex;align-items:center;gap:9px}.mark span{display:grid;place-items:center;width:32px;height:32px;background:var(--leaf);color:#fff;border-radius:6px}.tag{font-weight:750;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#325b47}.intro{display:block;padding:clamp(26px,6vw,64px) 0 25px}.intro h1{margin:3px 0 8px;line-height:.99;letter-spacing:-.048em;font:normal clamp(2.7rem,7.4vw,6rem)/1 Georgia,serif}.intro p{margin:14px 0 0;max-width:630px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px;align-items:start;margin:0 0 35px}.chat,.sources{border:1px solid var(--line);border-radius:14px;background:var(--white)}.chat{box-shadow:0 15px 44px #1c28240b;overflow:hidden}.chat-head,.composer{padding:16px 20px;background:#f4f7ef}.chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}.chat-head p{margin:0;font-size:.85rem;color:var(--muted)}.ghost{border:1px solid var(--line);border-radius:7px;padding:5px 10px;background:#fff;color:var(--leaf);font-size:.82rem;font-weight:700}.log{min-height:250px;max-height:50vh;overflow:auto;padding:19px 20px;display:grid;align-content:start;gap:12px;overscroll-behavior:contain}.message{background:var(--pale);border-radius:4px 12px 12px 12px;padding:11px 13px;max-width:95%;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{background:var(--leaf);color:#fff;justify-self:end;border-radius:12px 4px 12px 12px}.message small{display:block;font-size:.73rem;opacity:.87;margin-top:7px}.message a{display:inline-block;margin-top:7px}.suggest{padding:0 20px 17px;display:flex;flex-wrap:wrap;gap:7px}.suggest button{color:var(--leaf);background:#fff;border:1px solid #a8c0af;border-radius:20px;padding:6px 10px;font-size:.83rem}.suggest button:hover{background:var(--pale)}.composer{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:8px}.composer label,.composer small{grid-column:1/-1;font-size:.8rem;color:var(--muted)}.composer input{min-width:0;border:1px solid #a6b9aa;background:#fff;border-radius:7px;padding:8px 10px}.send{border:0;background:var(--leaf);color:#fff;border-radius:7px;font-weight:750;padding:8px 16px}.sources{padding:18px 20px}.sources h2{font:normal 1.75rem Georgia,serif;margin:4px 0 12px}.sources ul{padding:0;list-style:none;margin:0}.sources li{padding:10px 0;border-top:1px solid var(--line)}.sources li small{display:block;color:var(--muted)}details{margin-top:13px;color:var(--muted);font-size:.85rem}summary{cursor:pointer;color:var(--leaf);font-weight:700}footer{color:var(--muted);font-size:.82rem;padding-bottom:24px}@media(max-width:735px){.layout{grid-template-columns:1fr}.intro{padding-top:34px}.log{max-height:48vh}.band .frame{min-height:54px}.chat{border-radius:10px}}
+</style></head><body>
+<header class="band"><div class="frame"><div class="mark"><span aria-hidden="true">J</span> Justice Bot</div><span class="tag">India • Portfolio reconstruction</span></div></header>
+<main class="frame"><section class="intro"><span class="tag">Public legal information</span><h1>Find the right door.</h1><p>A small chat-style navigator for official Indian resources. It finds relevant links by matching keywords. It does not interpret laws, give legal advice or submit anything on your behalf.</p></section>
+<div class="layout"><section class="chat" aria-label="Resource navigator"><header class="chat-head"><div><strong>Resource navigator</strong><p>English demo · four supported topics</p></div><button type="button" class="ghost" id="reset">Clear chat</button></header>
+<div id="log" class="log" role="log" aria-label="Conversation" aria-live="polite"></div>
+<div class="suggest" aria-label="Example questions"><button type="button" data-prompt="Where can I find free legal aid?">Free legal aid</button><button type="button" data-prompt="Where can I raise a consumer complaint?">Consumer complaint</button><button type="button" data-prompt="How do I check my court case status?">Case status</button><button type="button" data-prompt="Where can I read an Indian Act or statute?">Find an Act</button></div>
+<form class="composer" id="ask" autocomplete="off"><label for="question">Describe the topic in a few words</label><input id="question" required maxlength="200" placeholder="Example: check court case status" autocomplete="off"><button class="send" type="submit">Find</button><small>Don't enter names, case numbers or other private details. The page does not send or save your text.</small></form>
+</section><aside class="sources"><span class="tag">Reference desk</span><h2>Official sources</h2><ul id="directory"></ul><details><summary>How the matching works</summary><p>The page normalizes letters and punctuation, counts known phrases and words, then suggests the highest-scoring topic. Ambiguous or unfamiliar questions receive links instead of a guessed answer. It does not use a language model.</p></details></aside></div>
+<footer>Educational reconstruction based on the project description. Not the original code or a live legal service. External websites have their own privacy policies.</footer></main>
+<script>
+'use strict';
+// No network or persistence: editable user content is only placed in the DOM using textContent.
+const routes = [
+ {name:'Free legal aid', org:'National Legal Services Authority (NALSA)', href:'https://nalsa.gov.in/legal-aid/', info:'NALSA publishes information on legal aid and ways to request it. Check its official page for current eligibility and application options.', terms:{'free legal aid':6,'legal aid':5,'legal assistance':4,'free lawyer':5,'legal help':4,'nalsa':5,'pro bono':4,'cannot afford a lawyer':6}},
+ {name:'Consumer complaints', org:'National Consumer Helpline', href:'https://consumerhelpline.gov.in/public/', info:'The Department of Consumer Affairs runs the National Consumer Helpline. Its portal explains the available channels for consumer grievances.', terms:{'consumer complaint':6,'consumer grievance':6,'consumer':3,'refund':4,'warranty':4,'defective':4,'return policy':4,'seller':3,'faulty product':5,'product complaint':5}},
+ {name:'Court case status', org:'District and Taluka eCourts Services', href:'https://services.ecourts.gov.in/ecourtindia_v6/casestatus/', info:'The eCourts case-status page provides search options for supported district and taluka courts. Enter case details on the official site, not in this demo.', terms:{'court case status':6,'case status':5,'case number':4,'hearing date':4,'case history':4,'e courts':5,'ecourts':5,'cnr':5,'district court':3,'court order':4}},
+ {name:'Read Acts and rules', org:'India Code', href:'https://indiacode.gov.in/', info:'Use India Code to look up Acts and related legislation. This page only points to published texts; it does not interpret how they apply.', terms:{'india code':6,'indian act':5,'read an act':4,'act':3,'statute':4,'legislation':4,'regulations':4,'ordinance':4,'bare act':5,'section of law':4}}
+];
+function normalize(s){return String(s).normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function classify(value){
+ const phrase=' '+normalize(value)+' ';
+ const foreign=['usa','united states','uk','united kingdom','canada','australia','singapore','dubai','new york','europe'];
+ const crisis=['immediate danger','being attacked','threat to life','help right now','medical emergency','domestic violence emergency'];
+ if(crisis.some(x=>phrase.includes(' '+x+' ')))return {type:'urgent'};
+ if(foreign.some(x=>phrase.includes(' '+x+' ')))return {type:'foreign'};
+ const matches=routes.map(r=>{
+  const hits=Object.keys(r.terms).filter(term=>phrase.includes(' '+term+' '));
+  // Use the strongest phrase, plus at most two non-overlapping secondary matches.
+  const sorted=hits.sort((a,b)=>r.terms[b]-r.terms[a]);
+  const primary=sorted[0];
+  const extra=sorted.slice(1).filter(x=>!primary?.includes(x)&&!x.includes(primary)).slice(0,2);
+  return {r,hits:primary?[primary,...extra]:[],score:primary?r.terms[primary]+extra.length:0};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ if(!matches.length)return {type:'unknown'};
+ if(matches.length>1&&matches[0].score-matches[1].score<=1)return {type:'ambiguous',routes:matches.slice(0,2).map(x=>x.r)};
+ return {type:'match',...matches[0]};
+}
+const log=document.getElementById('log'),question=document.getElementById('question');
+function link(r){const a=document.createElement('a');a.textContent=r.org;a.href=r.href;a.target='_blank';a.rel='noopener noreferrer';return a}
+function bubble(msg,who,links=[],note=''){
+ const div=document.createElement('div');div.className='message'+(who==='user'?' user':'');div.textContent=msg;
+ for(const r of links){div.append(document.createElement('br'),link(r))}
+ if(note){const small=document.createElement('small');small.textContent=note;div.append(small)}
+ log.append(div);log.scrollTop=log.scrollHeight;
+}
+const greeting=()=>bubble('I can find official links for legal aid, consumer complaints, district court case status or Indian Acts. Choose an example or type a short topic.','bot');
+function send(s){s=String(s).trim().slice(0,200);if(!s)return;
+ bubble(s,'user');const selected=classify(s);
+ if(selected.type==='match')bubble(selected.r.info,'bot',[selected.r],'Matched: '+selected.hits.join(', ')+'.');
+ else if(selected.type==='urgent')bubble('This demo cannot assist in an emergency. If you are in immediate danger in India, contact emergency services.','bot',[{org:'Emergency Response Support System (112)',href:'https://112.gov.in/'}]);
+ else if(selected.type==='foreign')bubble('This demo only covers public resources in India. It cannot look up services for other jurisdictions.','bot');
+ else if(selected.type==='ambiguous')bubble('I found two plausible topics. Choose a resource below or use fewer words to narrow your question.','bot',selected.routes);
+ else bubble('I couldn’t match that to one of my four topics, so I won’t guess. Try one of the examples or browse the official directory.','bot');
+ question.value='';
+}
+for(const r of routes){const li=document.createElement('li'),caption=document.createElement('small');caption.textContent=r.name;li.append(link(r),caption);document.getElementById('directory').append(li)}
+document.getElementById('ask').addEventListener('submit',e=>{e.preventDefault();send(question.value)});
+for(const b of document.querySelectorAll('[data-prompt]'))b.addEventListener('click',()=>send(b.dataset.prompt));
+document.getElementById('reset').addEventListener('click',()=>{question.value='';log.replaceChildren();greeting();question.focus()});
+greeting();
+</script></body></html>
